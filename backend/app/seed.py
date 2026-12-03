@@ -605,3 +605,11 @@ SEED_ROWS: dict[str, list[dict[str, Any]]] = {
   '负责人': '同行评审样例3',
   '附注': '同行评审样例3'}]
 }
+
+# 复审轮次剧情种子（A7 缺附件未改摘要 / A8 换摘要及附件），
+# 同时把 A7、A8 两条实验结论追加进通用结论模块，供结论页回填退回意见与补正入口。
+from app.review_seed import FLOW_CONCLUSION_ROWS, build_review_flow_seed  # noqa: E402
+
+SEED_ROWS.update(build_review_flow_seed())
+SEED_ROWS["conclusion"].extend(FLOW_CONCLUSION_ROWS)
+
